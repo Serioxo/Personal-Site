@@ -37,6 +37,7 @@ export function cvToText(): string {
     cv.location,
     emailDisplay,
     cv.linkedin,
+    cv.github,
     cv.site,
     "",
     block("PROFILE", cv.profile),

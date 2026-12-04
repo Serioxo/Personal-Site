@@ -214,6 +214,64 @@ function toggleMax(win: HTMLElement): void {
   bringToFront(win);
 }
 
+const MIN_W = 280;
+const MIN_H = 160;
+
+function resizeTo(win: HTMLElement, width: number, height: number): void {
+  const desk = document.getElementById("desktop");
+  const maxW = Math.max(MIN_W, (desk?.clientWidth ?? window.innerWidth) - win.offsetLeft);
+  const maxH = Math.max(MIN_H, (desk?.clientHeight ?? window.innerHeight) - taskbarHeight() - win.offsetTop);
+  win.style.width = `${Math.min(maxW, Math.max(MIN_W, width))}px`;
+  win.style.height = `${Math.min(maxH, Math.max(MIN_H, height))}px`;
+}
+
+function bindResize(win: HTMLElement): void {
+  const grip = win.querySelector<HTMLElement>("[data-resize]");
+  if (!grip) return;
+
+  grip.addEventListener("pointerdown", (event) => {
+    if (isMobile() || win.classList.contains("is-max")) return;
+    event.preventDefault();
+    bringToFront(win);
+    const originX = event.clientX;
+    const originY = event.clientY;
+    const startW = win.offsetWidth;
+    const startH = win.offsetHeight;
+    try {
+      grip.setPointerCapture(event.pointerId);
+    } catch {
+      /* capture is unavailable for some pointer events */
+    }
+
+    const move = (ev: PointerEvent) => {
+      resizeTo(win, startW + ev.clientX - originX, startH + ev.clientY - originY);
+    };
+    const up = (ev: PointerEvent) => {
+      grip.removeEventListener("pointermove", move);
+      grip.removeEventListener("pointerup", up);
+      if (grip.hasPointerCapture(ev.pointerId)) grip.releasePointerCapture(ev.pointerId);
+      save(win);
+    };
+    grip.addEventListener("pointermove", move);
+    grip.addEventListener("pointerup", up);
+  });
+
+  grip.addEventListener("keydown", (event) => {
+    if (isMobile() || win.classList.contains("is-max")) return;
+    const step = event.shiftKey ? 48 : 16;
+    let dw = 0;
+    let dh = 0;
+    if (event.key === "ArrowRight") dw = step;
+    else if (event.key === "ArrowLeft") dw = -step;
+    else if (event.key === "ArrowDown") dh = step;
+    else if (event.key === "ArrowUp") dh = -step;
+    else return;
+    event.preventDefault();
+    resizeTo(win, win.offsetWidth + dw, win.offsetHeight + dh);
+    save(win);
+  });
+}
+
 function bindDrag(win: HTMLElement): void {
   const bar = win.querySelector<HTMLElement>("[data-drag]");
   if (!bar) return;
@@ -434,7 +492,10 @@ function watchViewport(): void {
 }
 
 function init(): void {
-  document.querySelectorAll<HTMLElement>(".window").forEach((win) => bindDrag(win));
+  document.querySelectorAll<HTMLElement>(".window").forEach((win) => {
+    bindDrag(win);
+    bindResize(win);
+  });
   document.querySelectorAll<HTMLElement>(".window.is-open").forEach((win) => {
     win.setAttribute("role", "dialog");
     if (!isMobile()) {

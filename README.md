@@ -22,11 +22,11 @@ All CV copy lives in `src/data/cv.ts`. Windows, the plain-text notepad, `/cv`, a
 
 The phone number is intentionally absent. Keep it that way.
 
-GitHub is still a placeholder. When the profile URL exists, set `github` in `src/data/cv.ts`.
+The GitHub profile is `github` in `src/data/cv.ts`.
 
 ## Swap the PDF
 
-Replace `public/Jakub_Migac_CV.pdf`. Links point at `/Jakub_Migac_CV.pdf`. The file in the repo is a placeholder page, not the finished CV.
+Replace `public/Jakub_Migac_CV.pdf`. Links point at `/Jakub_Migac_CV.pdf`.
 
 ## Docker
 

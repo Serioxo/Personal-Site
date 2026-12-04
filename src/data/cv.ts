@@ -37,8 +37,7 @@ export const cv = {
   },
   linkedin: "https://www.linkedin.com/in/jakubsts/",
   site: "https://jakubmigac.net/",
-  /** TODO(Jakub): add your GitHub profile URL */
-  github: null as string | null,
+  github: "https://github.com/Serioxo",
   company: {
     name: "Serio Technical Solutions Limited",
     shortName: "Serio Technical Solutions",

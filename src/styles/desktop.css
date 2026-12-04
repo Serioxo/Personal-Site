@@ -418,13 +418,34 @@ html.js .window.is-max {
   margin-top: 2px;
 }
 
-.statusbar > * {
+.statusbar > :not(.resize-grip) {
   display: flex;
   flex: 1;
   align-items: center;
   min-height: 20px;
   padding: 1px 6px;
   box-shadow: var(--sunken);
+}
+
+.resize-grip {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  align-self: flex-end;
+  margin: 0 1px 1px 0;
+  padding: 0;
+  border: 0;
+  background:
+    linear-gradient(135deg, transparent 0 30%, var(--highlight) 30% 42%, transparent 42% 55%, var(--shadow) 55% 67%, transparent 67%),
+    linear-gradient(135deg, transparent 0 55%, var(--highlight) 55% 67%, transparent 67% 80%, var(--shadow) 80% 92%, transparent 92%);
+  background-color: var(--chrome);
+  box-shadow: none;
+  cursor: nwse-resize;
+}
+
+html:not(.js) .resize-grip,
+.window.is-max .resize-grip {
+  display: none;
 }
 
 .group {
@@ -741,6 +762,21 @@ tbody tr:hover td {
   filter: none;
 }
 
+.sts-badge {
+  position: fixed;
+  right: 8px;
+  bottom: calc(var(--taskbar) + 8px);
+  z-index: 900;
+  width: 256px;
+  height: 256px;
+  line-height: 0;
+}
+
+.sts-badge sts-logo-3d {
+  width: 256px;
+  height: 256px;
+}
+
 .taskbar {
   position: fixed;
   right: 0;
@@ -989,7 +1025,7 @@ html.booting .boot {
   }
 
   .explorer {
-    --pane: 246px;
+    --pane: min(246px, 40%);
     display: flex;
     flex-direction: column;
     gap: 0;
@@ -1086,6 +1122,16 @@ html.booting .boot {
 
   html.js .title-controls [data-action="max"] {
     display: none;
+  }
+
+  .resize-grip {
+    display: none;
+  }
+
+  .sts-badge,
+  .sts-badge sts-logo-3d {
+    width: 112px !important;
+    height: 112px !important;
   }
 
   .start-menu {

@@ -13,6 +13,8 @@ const item = desktopItems.find((entry) => entry.id === "contact")!;
     <p class="field" aria-labelledby="email-label">{emailDisplay}</p>
     <p class="field-label">LinkedIn</p>
     <p class="field">{cv.linkedin}</p>
+    <p class="field-label">GitHub</p>
+    <p class="field">{cv.github}</p>
     <div class="button-row">
       <a
         class="btn"
@@ -26,8 +28,11 @@ const item = desktopItems.find((entry) => entry.id === "contact")!;
       <a class="btn" href={cv.linkedin} target="_blank" rel="noopener noreferrer">
         <span>Open LinkedIn</span>
       </a>
+      <a class="btn" href={cv.github} target="_blank" rel="noopener noreferrer">
+        <span>Open GitHub</span>
+      </a>
     </div>
   </fieldset>
   <p class="meta">{cv.location}</p>
-  <span slot="status">2 objects</span>
+  <span slot="status">3 objects</span>
 </Window>

@@ -41,5 +41,6 @@ const { id, title, icon, width, height, open = false } = Astro.props;
   </div>
   <footer class="statusbar">
     <slot name="status" />
+    <button type="button" class="resize-grip" data-resize aria-label={`Resize ${title}`}></button>
   </footer>
 </section>
