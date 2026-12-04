@@ -1,0 +1,29 @@
+---
+import Window from "../Window.astro";
+import { cv } from "../../data/cv";
+import { desktopItems } from "../../data/desktop";
+
+const item = desktopItems.find((entry) => entry.id === "company")!;
+const founded = cv.experience.find((role) => role.id === "serio");
+---
+
+<Window
+  id="company"
+  title={cv.company.shortName}
+  icon={item.icon}
+  width={item.width}
+  height={item.height}
+>
+  <fieldset class="group">
+    <legend>{cv.company.name}</legend>
+    <p>{cv.profile[2]}</p>
+    {founded && <p class="meta">{founded.title} · {founded.dates}</p>}
+    <div class="button-row">
+      <a class="btn" href={cv.company.url} target="_blank" rel="noopener noreferrer">
+        <span>seriotechsolutions.com</span>
+      </a>
+      <a class="btn" href="#win-experience" data-open="experience"><span>Experience</span></a>
+    </div>
+  </fieldset>
+  <span slot="status">{founded?.dates}</span>
+</Window>

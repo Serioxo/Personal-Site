@@ -1,0 +1,24 @@
+---
+import Head from "../components/Head.astro";
+import "../styles/plain.css";
+
+interface Props {
+  title: string;
+  path: string;
+}
+
+const { title, path } = Astro.props;
+---
+
+<html lang="en-GB">
+  <head>
+    <Head title={title} path={path} />
+  </head>
+  <body>
+    <a class="skip" href="#cv">Skip to CV</a>
+    <slot />
+    <script>
+      import "../scripts/email.ts";
+    </script>
+  </body>
+</html>

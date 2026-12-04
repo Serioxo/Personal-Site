@@ -1,0 +1,33 @@
+---
+import Window from "../Window.astro";
+import { cv, emailDisplay } from "../../data/cv";
+import { desktopItems } from "../../data/desktop";
+
+const item = desktopItems.find((entry) => entry.id === "contact")!;
+---
+
+<Window id="contact" title="Contact" icon={item.icon} width={item.width} height={item.height}>
+  <fieldset class="group">
+    <legend>Reach me</legend>
+    <p class="field-label" id="email-label">Email</p>
+    <p class="field" aria-labelledby="email-label">{emailDisplay}</p>
+    <p class="field-label">LinkedIn</p>
+    <p class="field">{cv.linkedin}</p>
+    <div class="button-row">
+      <a
+        class="btn"
+        data-email
+        data-user={cv.email.user}
+        data-domain={cv.email.domain}
+        href="#email-label"
+      >
+        <span data-email-label>Send email</span>
+      </a>
+      <a class="btn" href={cv.linkedin} target="_blank" rel="noopener noreferrer">
+        <span>Open LinkedIn</span>
+      </a>
+    </div>
+  </fieldset>
+  <p class="meta">{cv.location}</p>
+  <span slot="status">2 objects</span>
+</Window>

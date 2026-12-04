@@ -1,0 +1,33 @@
+---
+import Window from "../Window.astro";
+import { cv } from "../../data/cv";
+import { desktopItems } from "../../data/desktop";
+
+const item = desktopItems.find((entry) => entry.id === "education")!;
+---
+
+<Window id="education" title="Education" icon={item.icon} width={item.width} height={item.height}>
+  <div class="listview">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Qualification</th>
+          <th scope="col">Institution</th>
+          <th scope="col">Year</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          cv.education.map((entry) => (
+            <tr>
+              <td>{entry.name}</td>
+              <td>{entry.institution}</td>
+              <td>{entry.year}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <span slot="status">{cv.education.length} objects</span>
+</Window>

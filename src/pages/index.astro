@@ -1,0 +1,45 @@
+---
+import BootScreen from "../components/BootScreen.astro";
+import DesktopIcon from "../components/DesktopIcon.astro";
+import ShutdownScreen from "../components/ShutdownScreen.astro";
+import StartMenu from "../components/StartMenu.astro";
+import Taskbar from "../components/Taskbar.astro";
+import About from "../components/windows/About.astro";
+import Certifications from "../components/windows/Certifications.astro";
+import Company from "../components/windows/Company.astro";
+import Contact from "../components/windows/Contact.astro";
+import Education from "../components/windows/Education.astro";
+import Experience from "../components/windows/Experience.astro";
+import Notepad from "../components/windows/Notepad.astro";
+import Recycle from "../components/windows/Recycle.astro";
+import Skills from "../components/windows/Skills.astro";
+import { desktopItems } from "../data/desktop";
+import DesktopLayout from "../layouts/DesktopLayout.astro";
+---
+
+<DesktopLayout>
+  <main class="desktop" id="desktop">
+    <h1 class="vh">Jakub Migac — IT Infrastructure & Systems Administration</h1>
+    <BootScreen />
+    <nav class="icon-grid" aria-label="Desktop">
+      {desktopItems.map((item) => <DesktopIcon id={item.id} label={item.label} icon={item.icon} />)}
+    </nav>
+    <div class="windows">
+      <About />
+      <Experience />
+      <Skills />
+      <Certifications />
+      <Education />
+      <Company />
+      <Notepad />
+      <Contact />
+      <Recycle />
+    </div>
+    <Taskbar />
+    <StartMenu />
+    <ShutdownScreen />
+  </main>
+  <script>
+    import "../scripts/desktop.ts";
+  </script>
+</DesktopLayout>

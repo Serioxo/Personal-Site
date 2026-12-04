@@ -1,0 +1,25 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<footer class="taskbar">
+  <button
+    type="button"
+    class="btn start-btn"
+    id="start-btn"
+    aria-controls="start-menu"
+    aria-expanded="false"
+    aria-haspopup="true"
+  >
+    <span class="jm-badge" aria-hidden="true">JM</span>
+    <span>Start</span>
+  </button>
+  <div class="tasks" id="tasks" aria-label="Open windows"></div>
+  <div class="tray">
+    <span class="tray-net" title="Online">
+      <Icon name="network" size={16} />
+      <span class="vh">Online</span>
+    </span>
+    <time id="clock">London</time>
+  </div>
+</footer>

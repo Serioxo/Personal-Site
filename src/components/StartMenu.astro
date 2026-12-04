@@ -1,0 +1,61 @@
+---
+import Icon from "./Icon.astro";
+import { cv } from "../data/cv";
+import { desktopItems, pdfPath } from "../data/desktop";
+
+const order = ["about", "experience", "skills", "certifications", "education", "contact"];
+const entries = order.map((id) => desktopItems.find((item) => item.id === id)!);
+---
+
+<nav id="start-menu" class="start-menu" hidden aria-label="Start">
+  <div class="start-banner" aria-hidden="true"><span>Jakub Migac</span></div>
+  <div class="start-items">
+    <ul>
+      {
+        entries.map((item) => (
+          <li>
+            <a class="menu-item" href={`#win-${item.id}`} data-open={item.id}>
+              <Icon name={item.icon} size={16} />
+              <span>{item.label}</span>
+            </a>
+          </li>
+        ))
+      }
+      <li aria-hidden="true"><div class="menu-sep"></div></li>
+      <li>
+        <a class="menu-item" href={pdfPath} download>
+          <Icon name="notepad" size={16} />
+          <span>Download CV</span>
+        </a>
+      </li>
+      <li>
+        <a class="menu-item" href={cv.linkedin} target="_blank" rel="noopener noreferrer">
+          <Icon name="idcard" size={16} />
+          <span>LinkedIn</span>
+        </a>
+      </li>
+      <li>
+        {
+          cv.github ? (
+            <a class="menu-item" href={cv.github} target="_blank" rel="noopener noreferrer">
+              <Icon name="terminal" size={16} />
+              <span>GitHub</span>
+            </a>
+          ) : (
+            <button type="button" class="menu-item" disabled title="GitHub profile link not added yet">
+              <Icon name="terminal" size={16} />
+              <span>GitHub</span>
+            </button>
+          )
+        }
+      </li>
+      <li aria-hidden="true"><div class="menu-sep"></div></li>
+      <li>
+        <button type="button" class="menu-item" id="shutdown-open">
+          <Icon name="bin" size={16} />
+          <span>Shut Down…</span>
+        </button>
+      </li>
+    </ul>
+  </div>
+</nav>

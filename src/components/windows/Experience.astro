@@ -1,0 +1,36 @@
+---
+import Window from "../Window.astro";
+import { cv } from "../../data/cv";
+import { desktopItems } from "../../data/desktop";
+
+const item = desktopItems.find((entry) => entry.id === "experience")!;
+---
+
+<Window id="experience" title="Experience" icon={item.icon} width={item.width} height={item.height}>
+  <div class="explorer" role="radiogroup" aria-label="Roles">
+    {
+      cv.experience.map((role, index) => (
+        <div class="role">
+          <label>
+            <input type="radio" name="role" value={role.id} checked={index === 0} />
+            <span class="role-copy">
+              <strong>{role.title}</strong>
+              <small>{role.organisation}</small>
+            </span>
+          </label>
+          <article data-role={role.id}>
+            <h3>{role.title}</h3>
+            <p class="meta">{role.organisation}</p>
+            <p class="meta">{role.dates}</p>
+            <ul>
+              {role.bullets.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+          </article>
+        </div>
+      ))
+    }
+  </div>
+  <span slot="status">{cv.experience.length} objects</span>
+</Window>

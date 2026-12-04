@@ -1,0 +1,45 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  id: string;
+  title: string;
+  icon: string;
+  width: number;
+  height: number;
+  open?: boolean;
+}
+
+const { id, title, icon, width, height, open = false } = Astro.props;
+---
+
+<section
+  class:list={["window", { "is-open": open, "is-active": open }]}
+  id={`win-${id}`}
+  data-window={id}
+  aria-labelledby={`${id}-title`}
+  tabindex="-1"
+  style={`--w:${width}px;--h:${height}px`}
+>
+  <header class="titlebar" data-drag>
+    <Icon name={icon} size={16} />
+    <h2 id={`${id}-title`}>{title}</h2>
+    <div class="title-controls">
+      <button type="button" class="btn tb" data-action="min" aria-label={`Minimise ${title}`}>
+        <span class="glyph-min"></span>
+      </button>
+      <button type="button" class="btn tb" data-action="max" aria-label={`Maximise ${title}`}>
+        <span class="glyph-max"></span>
+      </button>
+      <button type="button" class="btn tb" data-action="close" aria-label={`Close ${title}`}>
+        <span class="glyph-close"></span>
+      </button>
+    </div>
+  </header>
+  <div class="window-body">
+    <slot />
+  </div>
+  <footer class="statusbar">
+    <slot name="status" />
+  </footer>
+</section>

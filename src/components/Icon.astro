@@ -1,0 +1,145 @@
+---
+interface Props {
+  name: string;
+  size?: number;
+}
+
+const { name, size = 32 } = Astro.props;
+---
+
+<svg
+  class="icon"
+  width={size}
+  height={size}
+  viewBox="0 0 32 32"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="square"
+  stroke-linejoin="miter"
+  aria-hidden="true"
+  focusable="false"
+>
+  {
+    name === "computer" && (
+      <>
+        <rect x="4" y="5" width="24" height="16" />
+        <path d="M4 17h24M13 21v3M19 21v3M9 26h14" />
+      </>
+    )
+  }
+  {
+    name === "briefcase" && (
+      <>
+        <rect x="3" y="11" width="26" height="15" />
+        <path d="M12 11V8h8v3M3 17h26" />
+      </>
+    )
+  }
+  {
+    name === "chip" && (
+      <>
+        <rect x="9" y="9" width="14" height="14" />
+        <rect x="13" y="13" width="6" height="6" />
+        <path d="M13 9V5M19 9V5M13 27v-4M19 27v-4M9 13H5M9 19H5M27 13h-4M27 19h-4" />
+      </>
+    )
+  }
+  {
+    name === "certificate" && (
+      <>
+        <rect x="6" y="4" width="20" height="15" />
+        <path d="M10 9h12M10 13h8" />
+        <circle cx="16" cy="23" r="4" />
+        <path d="M13 26l-2 4 5-2 5 2-2-4" />
+      </>
+    )
+  }
+  {
+    name === "mortarboard" && (
+      <>
+        <path d="M16 6L3 13l13 6 13-6-13-7z" />
+        <path d="M8 15v6c2.5 2 13.5 2 16 0v-6" />
+        <path d="M29 13v8" />
+      </>
+    )
+  }
+  {
+    name === "building" && (
+      <>
+        <rect x="6" y="6" width="20" height="21" />
+        <path d="M11 11h3v3h-3zM18 11h3v3h-3zM11 17h3v3h-3zM18 17h3v3h-3zM14 22h4v5h-4z" />
+      </>
+    )
+  }
+  {
+    name === "notepad" && (
+      <>
+        <path d="M9 5h12l5 5v17H9z" />
+        <path d="M21 5v5h5M12 16h9M12 20h9M12 24h6" />
+      </>
+    )
+  }
+  {
+    name === "envelope" && (
+      <>
+        <rect x="3" y="8" width="26" height="16" />
+        <path d="M3 8l13 10L29 8" />
+      </>
+    )
+  }
+  {
+    name === "bin" && (
+      <>
+        <path d="M6 9h20M12 9V6h8v3" />
+        <path d="M8 9l1 18h14l1-18" />
+        <path d="M13 13v10M19 13v10" />
+      </>
+    )
+  }
+  {
+    name === "network" && (
+      <>
+        <rect x="3" y="12" width="8" height="8" />
+        <rect x="21" y="5" width="8" height="8" />
+        <rect x="21" y="19" width="8" height="8" />
+        <path d="M11 16h6M17 16v-7h4M17 16v7h4" />
+      </>
+    )
+  }
+  {
+    name === "idcard" && (
+      <>
+        <rect x="3" y="7" width="26" height="18" />
+        <circle cx="11" cy="15" r="3" />
+        <path d="M7 22c1-2 7-2 8 0M17 13h8M17 17h8M17 21h5" />
+      </>
+    )
+  }
+  {
+    name === "server" && (
+      <>
+        <rect x="5" y="4" width="22" height="7" />
+        <rect x="5" y="13" width="22" height="7" />
+        <rect x="5" y="22" width="22" height="6" />
+        <path d="M9 7h2M9 16h2M9 25h2" />
+      </>
+    )
+  }
+  {
+    name === "shield" && (
+      <>
+        <path d="M16 4l10 4v8c0 6-4.2 10-10 12C10.2 26 6 22 6 16V8l10-4z" />
+        <path d="M12 16l3 3 6-6" />
+      </>
+    )
+  }
+  {
+    name === "terminal" && (
+      <>
+        <rect x="3" y="6" width="26" height="20" />
+        <path d="M7 12l4 4-4 4M14 20h8" />
+      </>
+    )
+  }
+</svg>

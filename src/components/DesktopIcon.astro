@@ -1,0 +1,16 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  id: string;
+  label: string;
+  icon: string;
+}
+
+const { id, label, icon } = Astro.props;
+---
+
+<a class="desk-icon" href={`#win-${id}`} data-open={id} draggable="false">
+  <span class="glyph"><Icon name={icon} size={32} /></span>
+  <span class="label">{label}</span>
+</a>

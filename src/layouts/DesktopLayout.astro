@@ -1,0 +1,39 @@
+---
+import Head from "../components/Head.astro";
+import "../styles/desktop.css";
+
+interface Props {
+  title?: string;
+  path?: string;
+}
+
+const {
+  title = "Jakub Migac — IT Infrastructure & Systems Administration",
+  path = "/",
+} = Astro.props;
+---
+
+<html lang="en-GB">
+  <head>
+    <Head title={title} path={path} />
+    <link
+      rel="preload"
+      href="/fonts/win95fa-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script is:inline>
+      document.documentElement.classList.add("js");
+      try {
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var seen = sessionStorage.getItem("jm-booted");
+        if (!reduce && !seen) document.documentElement.classList.add("booting");
+      } catch (error) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#win-about">Skip to content</a>
+    <slot />
+  </body>
+</html>

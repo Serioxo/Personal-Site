@@ -1,0 +1,101 @@
+---
+import { cv, emailDisplay } from "../data/cv";
+import { pdfPath } from "../data/desktop";
+---
+
+<article class="cv-doc" id="cv">
+  <header class="cv-header">
+    <h1>{cv.name}</h1>
+    <p class="cv-headline">{cv.headline}</p>
+    <p>{cv.location}</p>
+    <ul class="cv-contact">
+      <li>
+        <a data-email data-user={cv.email.user} data-domain={cv.email.domain} href="#cv">
+          <span data-email-label>{emailDisplay}</span>
+        </a>
+      </li>
+      <li><a href={cv.linkedin}>{cv.linkedin}</a></li>
+      <li><a href={cv.site}>{cv.site}</a></li>
+      <li><a href={cv.company.url}>{cv.company.name}</a></li>
+    </ul>
+    <p class="cv-actions no-print">
+      <a href={pdfPath} download>Download PDF</a>
+      <a href="/">Open the desktop</a>
+    </p>
+  </header>
+
+  <section>
+    <h2>Profile</h2>
+    {cv.profile.map((paragraph) => <p>{paragraph}</p>)}
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    {
+      cv.experience.map((role) => (
+        <section class="cv-role">
+          <h3>{role.title}</h3>
+          <p class="cv-meta">
+            {role.organisation}
+            <span>{role.dates}</span>
+          </p>
+          <ul>
+            {role.bullets.map((bullet) => (
+              <li>{bullet}</li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    {
+      cv.skills.map((group) => (
+        <section>
+          <h3>{group.label}</h3>
+          <ul>
+            {group.items.map((skill) => (
+              <li>{skill}</li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </section>
+
+  <section>
+    <h2>Certifications</h2>
+    <ul>
+      {
+        cv.certifications.map((entry) => (
+          <li>
+            {entry.name} — {entry.issuer}
+            {entry.date ? ` — ${entry.date}` : ""} ({entry.category})
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <ul>
+      {
+        cv.education.map((entry) => (
+          <li>
+            {entry.name} — {entry.institution} — {entry.year}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section>
+    <h2>Additional</h2>
+    <ul>
+      {cv.additional.map((line) => <li>{line}</li>)}
+    </ul>
+  </section>
+</article>

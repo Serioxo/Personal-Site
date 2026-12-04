@@ -1,0 +1,40 @@
+---
+import Window from "../Window.astro";
+import Icon from "../Icon.astro";
+import { cv } from "../../data/cv";
+import { desktopItems } from "../../data/desktop";
+
+const item = desktopItems.find((entry) => entry.id === "skills")!;
+const total = cv.skills.reduce((sum, group) => sum + group.items.length, 0);
+---
+
+<Window id="skills" title="Skills" icon={item.icon} width={item.width} height={item.height}>
+  <div class="tabs">
+    <div class="tabbar" role="radiogroup" aria-label="Skill categories">
+      {
+        cv.skills.map((group, index) => (
+          <label>
+            <input type="radio" name="skill" value={group.id} checked={index === 0} />
+            <Icon name={group.icon} size={16} />
+            <span>{group.label}</span>
+          </label>
+        ))
+      }
+    </div>
+    {
+      cv.skills.map((group) => (
+        <div class="panel" data-tab={group.id}>
+          <ul class="skill-list">
+            {group.items.map((skill) => (
+              <li>
+                <Icon name={group.icon} size={16} />
+                <span>{skill}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+  <span slot="status">{total} objects</span>
+</Window>

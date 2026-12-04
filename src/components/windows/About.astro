@@ -1,0 +1,33 @@
+---
+import Window from "../Window.astro";
+import { cv, emailDisplay } from "../../data/cv";
+import { desktopItems, pdfPath } from "../../data/desktop";
+
+const item = desktopItems.find((entry) => entry.id === "about")!;
+---
+
+<Window id="about" title="About Me" icon={item.icon} width={item.width} height={item.height} open>
+  <div class="about-head">
+    <p class="about-name">{cv.name}</p>
+    <p class="about-role">{cv.headline}</p>
+    <p class="about-loc">{cv.location}</p>
+  </div>
+  <div class="button-row">
+    <a class="btn" data-email data-user={cv.email.user} data-domain={cv.email.domain} href="#win-contact">
+      <span data-email-label>{emailDisplay}</span>
+    </a>
+    <a class="btn" href={cv.linkedin} target="_blank" rel="noopener noreferrer"><span>LinkedIn</span></a>
+    <a class="btn" href={pdfPath} download><span>Download CV</span></a>
+  </div>
+  <fieldset class="group">
+    <legend>Profile</legend>
+    {cv.profile.map((paragraph) => <p>{paragraph}</p>)}
+  </fieldset>
+  <fieldset class="group">
+    <legend>Additional</legend>
+    <ul class="plain-list">
+      {cv.additional.map((line) => <li>{line}</li>)}
+    </ul>
+  </fieldset>
+  <span slot="status">{cv.location}</span>
+</Window>

@@ -1,0 +1,16 @@
+---
+import Window from "../Window.astro";
+import { cvToText } from "../../data/cv-text";
+import { desktopItems, pdfPath } from "../../data/desktop";
+
+const item = desktopItems.find((entry) => entry.id === "cv")!;
+const text = cvToText();
+---
+
+<Window id="cv" title="CV.txt" icon={item.icon} width={item.width} height={item.height}>
+  <div class="toolbar">
+    <a class="btn" href={pdfPath} download><span>Download PDF</span></a>
+  </div>
+  <pre class="sheet" data-cv-text>{text}</pre>
+  <span slot="status">Read-only</span>
+</Window>
